@@ -1,0 +1,47 @@
+import openseespy.opensees as ops
+
+
+def build_3d_bridge(n_bays: int = 20, span: float = 30.0, width: float = 6.0):
+    ops.wipe()
+    ops.model("basic", "-ndm", 3, "-ndf", 6)
+
+    E = 200.0e9
+    G = E / (2.0 * 1.30)
+    A_g, Iy_g, Iz_g, J_g = 0.045, 0.012, 0.002, 0.0005
+    mu_girder = 7850.0 * A_g + 2500.0
+
+    A_c, Iy_c, Iz_c, J_c = 0.020, 0.003, 0.001, 0.0002
+    mu_cross = 7850.0 * A_c
+
+    dx = span / n_bays
+    y_coords = [-width / 2.0, width / 2.0]
+    node_map = {}
+    tag = 1
+    for i in range(n_bays + 1):
+        for g, y in enumerate(y_coords):
+            ops.node(tag, i * dx, y, 0.0)
+            node_map[(i, g)] = tag
+            tag += 1
+    for g in range(2):
+        ops.fix(node_map[(0, g)], 1, 1, 1, 1, 0, 0)
+        ops.fix(node_map[(n_bays, g)], 0, 1, 1, 1, 0, 0)
+
+    ops.geomTransf("Linear", 1, 0.0, 0.0, 1.0)
+    ops.geomTransf("Linear", 2, 0.0, 0.0, 1.0)
+
+    ele = 1
+    for g in range(2):
+        for i in range(n_bays):
+            ops.element("elasticBeamColumn", ele, node_map[(i, g)], node_map[(i + 1, g)],
+                        A_g, E, G, J_g, Iy_g, Iz_g, 1, "-mass", mu_girder)
+            ele += 1
+
+    for i in range(n_bays + 1):
+        ops.element("elasticBeamColumn", ele, node_map[(i, 0)], node_map[(i, 1)],
+                    A_c, E, G, J_c, Iy_c, Iz_c, 2, "-mass", mu_cross)
+        ele += 1
+
+    EI_total = 2.0 * E * Iy_g
+    mu_total = 2.0 * mu_girder + ((n_bays + 1) * mu_cross * width) / span
+    return {"span": span, "width": width, "n_bays": n_bays, "dx": dx,
+            "node_map": node_map, "EI_total": EI_total, "mu_total": mu_total}
