@@ -28,3 +28,4 @@ pip install -r requirements.txt
 python3 run_analysis.py && python3 mesh_and_modes.py && python3 mac_and_moving_load.py && python3 shm_damage_study.py
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -v
 
+```

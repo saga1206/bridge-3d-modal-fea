@@ -38,17 +38,16 @@ def run_moving_load_and_mac():
                 ops.load(node_map[(idx, 0)], 0.0, 0.0, -40000.0 * (1.0 - xi), 0.0, 0.0, 0.0)
                 ops.load(node_map[(idx + 1, 0)], 0.0, 0.0, -40000.0 * xi, 0.0, 0.0, 0.0)
             if s < 12:
-                ops.load(node_map[(6, 0)], 0.0, 0.0, -60000.0, 0.0, 0.0, 0.0)
-                ops.load(node_map[(18, 1)], 0.0, 0.0, 45000.0, 0.0, 0.0, 0.0)
+                ops.load(node_map[(6, 0)], 0.0, 0.0, -80000.0, 0.0, 0.0, 0.0)
         ops.analyze(1, dt)
         disp_mid[s] = ops.nodeDisp(node_map[(12, 0)], 3) * 1000.0
         for k, nd in enumerate(sensors):
             acc_mat[k, s] = ops.nodeAccel(nd, 3)
     rng = np.random.default_rng(42)
-    acc_noisy = acc_mat + rng.normal(0.0, 0.08 * np.std(acc_mat), size=acc_mat.shape)
-    win = np.hanning(n_steps)
-    sig = (acc_noisy - acc_noisy.mean(axis=1, keepdims=True)) * win
-    Y, xf = rfft(sig, axis=1), rfftfreq(n_steps, dt)
+    acc_noisy = acc_mat + rng.normal(0.0, 0.05 * np.std(acc_mat), size=acc_mat.shape)
+    free = acc_noisy[:, t_arr > 3.05]
+    sig = free - free.mean(axis=1, keepdims=True)
+    Y, xf = rfft(sig, axis=1), rfftfreq(sig.shape[1], dt)
 
     psis = []
     for m in target_modes:
