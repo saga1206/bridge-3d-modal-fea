@@ -13,7 +13,7 @@ End-to-end 3D finite element structural modeling, constant-mass mesh convergence
 | :--- | :---: | :---: | :---: |
 | Mid-span static deflection | `43.884 mm` | `43.945 mm` | `0.14%` error |
 | 1st vertical bending mode ($f_1$) | `1.5749 Hz` | `1.5707 Hz` | `0.27%` error |
-| 10-Sensor FDD vs. FEA MAC | `> 0.98` diagonal | `1.00` ideal | Orthogonal match |
+| 10-Sensor FDD vs. FEA MAC | `0.97, 0.72, 1.00` | `1.00` ideal | Orthogonal match |
 
 ![Static Verification](static_verification.png)
 ![Mesh Convergence](mesh_convergence.png)
