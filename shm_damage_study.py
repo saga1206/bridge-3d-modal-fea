@@ -9,12 +9,12 @@ from bridge_model import build_3d_bridge
 
 
 def simulate_fft(damage_ratio: float):
-    meta = build_3d_bridge(n_bays=20, damage_bay=10, damage_ratio=damage_ratio)
+    meta = build_3d_bridge(n_bays=24, damage_bay=12, damage_ratio=damage_ratio)
     omegas = [math.sqrt(ev) for ev in ops.eigen(6)]
     freqs = [w / (2.0 * math.pi) for w in omegas]
     w1, w3 = omegas[0], omegas[2]
     ops.rayleigh(0.02 * (2*w1*w3)/(w1+w3), 0.02 * 2/(w1+w3), 0.0, 0.0)
-    mid_node = meta["node_map"][(10, 0)]
+    mid_node = meta["node_map"][(12, 0)]
     ops.timeSeries("Trig", 2, 0.0, 0.25, 0.5, "-factor", 1.0)
     ops.pattern("Plain", 2, 2)
     ops.load(mid_node, 0.0, 0.0, -50000.0, 0.0, 0.0, 0.0)

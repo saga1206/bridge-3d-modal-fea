@@ -9,7 +9,7 @@ from bridge_model import build_3d_bridge
 
 
 def run_static_verification():
-    meta = build_3d_bridge(n_bays=20, span=30.0, width=6.0)
+    meta = build_3d_bridge(n_bays=24, span=30.0, width=6.0)
     span, n_bays, dx, node_map = meta["span"], meta["n_bays"], meta["dx"], meta["node_map"]
     w_total = 20000.0
     ops.timeSeries("Constant", 1)
@@ -41,7 +41,7 @@ def run_static_verification():
 
 
 def run_modal_and_fft_validation():
-    meta = build_3d_bridge(n_bays=20, span=30.0, width=6.0)
+    meta = build_3d_bridge(n_bays=24, span=30.0, width=6.0)
     span, n_bays, node_map = meta["span"], meta["n_bays"], meta["node_map"]
 
     omegas = [math.sqrt(ev) for ev in ops.eigen(6)]
