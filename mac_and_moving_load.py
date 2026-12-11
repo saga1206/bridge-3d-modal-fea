@@ -13,7 +13,7 @@ def run_moving_load_and_mac():
     span, dx, n_bays, node_map = meta["span"], meta["dx"], meta["n_bays"], meta["node_map"]
     omegas = [math.sqrt(ev) for ev in ops.eigen(6)]
     freqs = [w / (2.0 * math.pi) for w in omegas]
-    target_modes = [1, 3, 5]
+    target_modes = [1, 2, 5]
     sensors = [node_map[(i, g)] for g in (0, 1) for i in (4, 8, 12, 16, 20)]
     phis = [np.array([ops.nodeEigenvector(nd, m, 3) for nd in sensors]) for m in target_modes]
     w1, w5 = omegas[0], omegas[4]
@@ -68,7 +68,7 @@ def run_moving_load_and_mac():
     ax[0].set_title("Mid-Span Deflection Under Moving 40 kN Axle (10 m/s)")
     ax[0].set_xlabel("Time (s)"); ax[0].set_ylabel("Uz (mm)"); ax[0].grid(True, alpha=0.3); ax[0].legend()
     im = ax[1].imshow(mac, cmap="Blues", vmin=0.0, vmax=1.0)
-    labels = ["Mode 1\n(Bend 1)", "Mode 3\n(Torsion 1)", "Mode 5\n(Bend 2)"]
+    labels = ["Mode 1\n(Bend 1)", "Mode 2\n(Torsion 1)", "Mode 5\n(Bend 2)"]
     ax[1].set_xticks(range(3)); ax[1].set_xticklabels(labels)
     ax[1].set_yticks(range(3)); ax[1].set_yticklabels(labels)
     for i in range(3):
