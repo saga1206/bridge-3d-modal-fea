@@ -19,3 +19,7 @@ Synthetic measurements: FEA response to a 40 kN moving axle (10 m/s) + [noise le
 
 ## 3. Limitations
 Beam/grillage elements only (no deck shell, no local effects or shear lag); linear geometry and material; no bearing flexibility, soil–abutment interaction or temperature effects; damage modelled as 30% loss of Iy, Iz, J in one 1.25 m element of one girder; frequency shifts alone detect but do not localize damage.
+- **Mode identification:** Mode 1 = 1st vertical bending (1.575 Hz), Mode 2 = 1st torsion (1.732 Hz), Mode 3 = lateral (1.997 Hz, not observable by vertical sensors, excluded from MAC), Mode 5 = 2nd vertical bending (6.300 Hz).
+- **Synthetic measurements:** 10 vertical accelerometers (x = 5, 10, 15, 20, 25 m on both girders); noise = 5% of the std of all channels. No real field data used.
+- **Damping:** Rayleigh 1% (modes 1 and 5) in the moving-load study, 2% (modes 1 and 3) in the SHM study.
+- **Localization limit:** curvature change uses noise-free FEA mode shapes at all nodes; with only 5 sensor stations per girder, localization would be coarser.
